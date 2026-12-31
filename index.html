@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>حاسبة استرداد ثمن الفايبروسكان</title>
+<meta name="description" content="حاسبة ودراسة قصيرة تبين متى يعود ثمن جهاز الفايبروسكان وكم حالة تحتاج في اليوم">
+<meta property="og:title" content="حاسبة استرداد ثمن الفايبروسكان">
+<meta property="og:description" content="غيّر الأرقام واعرف متى يعود ثمن الجهاز وكم حالة تحتاج في اليوم">
+<meta property="og:image" content="https://innovavillage-eng.github.io/fibroscan-payback-study/preview.jpg">
+<meta property="og:url" content="https://innovavillage-eng.github.io/fibroscan-payback-study/">
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(f/cairo-arabic-400.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFC,U+200C-200F}
+@font-face{font-family:Cairo;font-weight:700;src:url(f/cairo-arabic-700.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFC,U+200C-200F}
+@font-face{font-family:Cairo;font-weight:400;src:url(f/cairo-latin-400.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:700;src:url(f/cairo-latin-700.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Plex;font-weight:400;src:url(f/ibm-plex-sans-arabic-arabic-400.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFC,U+200C-200F}
+@font-face{font-family:Plex;font-weight:700;src:url(f/ibm-plex-sans-arabic-arabic-700.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FEFC,U+200C-200F}
+@font-face{font-family:Plex;font-weight:400;src:url(f/ibm-plex-sans-arabic-latin-400.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:Plex;font-weight:700;src:url(f/ibm-plex-sans-arabic-latin-700.woff2);unicode-range:U+0000-00FF}
+:root{color-scheme:dark;--bg:#1E1D23;--p:#2A2932;--l:#45434f;--t:#F4F2F6;--m:#BDB9C7;--mg:#C42B8F;--mgt:#F08BCB;--tl:#2BB3B1;--am:#E9A23B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.85 Plex,Tahoma,Arial,sans-serif}
+.w{max-width:1080px;margin:auto;padding:0 16px}
+h1,h2,h3{font-family:Cairo,Tahoma,sans-serif;line-height:1.4;margin:0}
+h1{font-size:clamp(28px,6vw,44px)}h2{font-size:clamp(22px,4vw,28px);margin-bottom:10px}h3{font-size:17px;color:var(--mgt)}section h3{margin:18px 0 8px}
+p,li{text-align:justify;text-align-last:start;margin:0 0 10px}
+a{color:#7fdedc}
+header.w{padding-block:20px 12px}header img{height:58px;display:block}
+.s{color:var(--m)}.n{font-size:14px;color:var(--m)}
+.g{display:grid;gap:16px;margin:18px 0}
+.c{background:var(--p);border:1px solid var(--l);border-radius:8px;padding:18px}
+.res{background:var(--mg);border-color:var(--mg)}
+.res .big{font:700 clamp(38px,10vw,60px)/1.25 Cairo,Tahoma,sans-serif}
+.res p{color:#fff}
+.k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.k div{background:var(--bg);border-radius:6px;padding:10px 12px}
+.k span{display:block;font-size:14px;color:var(--m)}.k b{font-size:19px}
+.f{padding:10px 0;border-bottom:1px solid var(--l)}.f:last-of-type{border:0}
+.f>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.f input[type=number]{width:118px;height:44px;background:var(--bg);color:var(--t);border:1px solid #77738a;border-radius:4px;font:700 16px Plex,Tahoma;text-align:center;direction:ltr}
+input[type=range]{width:100%;height:36px;accent-color:var(--mgt);margin:0;display:block}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+button{min-height:44px;padding:6px 16px;border-radius:4px;border:1px solid #77738a;background:var(--bg);color:var(--t);font:700 15px Plex,Tahoma;cursor:pointer}
+button.a{background:var(--mg);border-color:var(--mg);color:#fff}
+:focus-visible{outline:3px solid #7fdedc;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--l)}th{color:var(--m);font-size:13px;font-weight:400}
+tr.ok td{color:#8be3b6}tr.me td{background:#3b2436}
+svg{width:100%;height:230px;display:block}
+section{padding:26px 0;border-top:1px solid var(--l)}
+ol,ul{margin:0;padding-inline-start:22px}
+footer.w{border-top:1px solid var(--l);padding-block:20px 36px;color:var(--m)}
+@media(max-width:859px){.res{position:sticky;top:0;z-index:2;padding:10px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;margin-inline:-4px}.res .big{font-size:27px}#r2{grid-column:1/-1}}
+@media(min-width:860px){.g.two{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;align-items:start}.inp{grid-column:2;grid-row:1/4}.res,.need,.gr{grid-column:1}}
+</style>
+</head>
+<body>
+<header class="w"><img src="logo.png" alt="innova village" width="111" height="58"></header>
+<main class="w">
+<h1>متى يعود ثمن جهاز الفايبروسكان؟</h1>
+<p class="s" style="margin-top:8px">غيّر الأرقام حسب عيادتك وستعرف مدة استرداد ثمن الجهاز وعدد الحالات التي تحتاجها كل يوم</p>
+
+<div class="g two">
+<div class="c res">
+<p style="margin:0">يعود ثمن الجهاز في</p>
+<div class="big" id="r1"></div>
+<p id="r2" style="margin:0"></p>
+</div>
+<div class="c need">
+<h3>المطلوب لتحقيق هدفك</h3>
+<p id="r3" style="font-size:19px;margin:6px 0"></p>
+<p id="r4" class="s" style="margin:0"></p>
+<div class="k">
+<div><span>حالات الشهر</span><b id="k1"></b></div>
+<div><span>دخل الشهر</span><b id="k2"></b></div>
+<div><span>مصاريف الشهر</span><b id="k3"></b></div>
+<div><span>صافي الشهر</span><b id="k4"></b></div>
+</div>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+</div>
+
+<div class="c inp">
+<h2>أرقامك</h2>
+<div class="b"><button id="p1" type="button">مستعمل بمليون ونصف</button><button id="p2" type="button">جديد بمليونين ونصف</button></div>
+<div id="fields"></div>
+<div class="b"><button class="a" id="share" type="button">نسخ رابط بهذه الأرقام</button><button id="reset" type="button">إعادة أرقام البداية</button></div>
+<p class="n" id="msg" aria-live="polite" style="margin:4px 0 0"></p>
+</div>
+<div class="c gr"><h2>رصيد الجهاز شهرًا بعد شهر</h2>
+<p class="n">يبدأ الخط بثمن الجهاز كاملًا ثم يصعد مع صافي كل شهر وعند خط الصفر يكون الثمن قد عاد</p>
+<svg id="ch" role="img"></svg></div>
+</div>
+
+<div class="g">
+<div class="c"><h2>ماذا لو تغير عدد الحالات</h2>
+<p class="n">محسوب بأرقامك الحالية والصفوف الخضراء تحقق هدفك والصف المظلل هو اختيارك</p>
+<table><thead><tr><th scope="col">حالات اليوم</th><th scope="col">حالات الشهر</th><th scope="col">صافي الشهر</th><th scope="col">مدة الاسترداد</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+
+<section>
+<h2>ما هو الجهاز</h2>
+<p>الفايبروسكان (FibroScan) جهاز من شركة Echosens الفرنسية يفحص الكبد من الخارج دون جراحة ويقيس تيبس الكبد الذي يدل على درجة التليف ويقيس الدهون إذا كانت فيه خاصية CAP</p>
+<p>الالتهاب لا يُقاس مباشرة بهذا الجهاز وقد يرفع قراءة التيبس ولذلك يفسر الطبيب النتيجة مع التحاليل</p>
+<h3>المواصفات التي تطلبها من البائع</h3>
+<ul>
+<li>الموديل FibroScan 530 Compact أو FibroScan 502 Touch</li>
+<li>خاصية CAP مفعلة لقياس الدهون</li>
+<li>مجس M ومعه مجس XL للمرضى الذين تزيد المسافة بين الجلد والكبد لديهم على 25 مليمترًا</li>
+</ul>
+</section>
+
+<section>
+<h2>ماذا يقول السوق</h2>
+<ul>
+<li>يعلن بائع أجهزة دولي أن سعر FibroScan 502 Touch المجدد من 40 إلى 50 ألف دولار أي من 2.14 إلى 2.68 مليون جنيه بسعر البنك المركزي وذلك قبل الشحن والجمارك وهو سعر بائع واحد وليس متوسط السوق</li>
+<li>عرض المستعمل بمليون ونصف أقل من هذا النطاق ولذلك يحتاج إلى فحص أدق للحالة والورق</li>
+<li>سعر مليون ونصف للمستعمل ومليونين ونصف للجديد وسعر الفحص من 800 إلى 2500 جنيه أرقام شفهية من طبيب في التخصص ولم نجد لها سعرًا معلنًا</li>
+</ul>
+</section>
+
+<section>
+<h2>أربع نقاط تحسمها قبل الدفع</h2>
+<ol>
+<li>الاستيراد إذ يمنع دليل هيئة الدواء المصرية استيراد الأجهزة الطبية المستعملة للاستخدام الخاص أو للتجارة إلا بعد الرجوع إلى الإدارة المختصة ولذلك فالأسلم جهاز موجود في مصر بورق جمركي سليم</li>
+<li>المعايرة إذ يحتاج المجس إلى معايرة كل 12 شهرًا فاسأل عن الجهة التي تنفذها في مصر وتكلفتها وهل تقبل جهازًا مستعملًا ثم أضف الرقم إلى خانة المصاريف السنوية</li>
+<li>حالة الجهاز إذ يلزم الرقم المسلسل وآخر شهادة معايرة وتجربة فعلية وضمان مكتوب</li>
+<li>مصدر الحالات إذ يجب أن تعرف كم مريضًا من مرضاك يحتاج الفحص فعلًا ولا تعتمد على إحالات لم تُجرب</li>
+</ol>
+</section>
+
+<section>
+<h2>كيف تقرر</h2>
+<ol>
+<li>عُدّ لمدة 4 أسابيع كل مريض تطلب له الفحص ويوافق على السعر</li>
+<li>اقسم العدد على أيام العمل وضعه في الحاسبة</li>
+<li id="dec"></li>
+<li>إذا كان العدد أقل فالاتفاق مع مركز لديه الجهاز أقل مخاطرة من الشراء</li>
+</ol>
+</section>
+
+<section>
+<h2>طريقة الحساب</h2>
+<ul>
+<li>حالات الشهر هي حالات اليوم مضروبة في أيام الأسبوع ثم في 4 أسابيع</li>
+<li>صافي الشهر هو الدخل بعد خصم نسبة التشغيل ونصيب الشهر من المصاريف السنوية</li>
+<li>مدة الاسترداد هي ثمن الجهاز مقسومًا على صافي الشهر مع التقريب إلى الشهر التالي</li>
+<li>نسبة التشغيل 20% تقدير منا للبداية وليست رقمًا من السوق</li>
+<li>الحساب لا يشمل الضرائب ولا تغير الأسعار ولا قيمة الجهاز عند بيعه</li>
+</ul>
+</section>
+
+<section>
+<h2>المصادر</h2>
+<ul>
+<li><a href="https://allwillgroup.com/knowledge/how-much-does-a-fibroscan-machine-cost-in-2026/">ALLWILL</a> سعر الجهاز المجدد</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6602786">دراسة منشورة على PMC</a> الفرق بين مجس M ومجس XL</li>
+<li><a href="https://www.environmental-expert.com/services/probe-calibration-services-959448">KNS Canada</a> معايرة المجس كل 12 شهرًا</li>
+<li><a href="https://edaegypt.gov.eg/media/btqj4o1i/8-regulatory-guideline-of-issuing-import-approvals-for-medical-equipment-and-their-accessories_up-2026.pdf">هيئة الدواء المصرية</a> دليل الموافقات الاستيرادية للأجهزة الطبية الإصدار الثاني</li>
+<li><a href="https://ahlmasrnews.com/news/economy/13513901/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D8%A7%D9%84%D9%8A%D9%88%D9%85-31-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026">أهل مصر</a> سعر الدولار في البنك المركزي بتحديث 30 ديسمبر 2026</li>
+</ul>
+<p class="n">روجعت المصادر يوم 1 يناير 2027</p>
+</section>
+</main>
+<footer class="w"><p>إعداد إينوفا فيليج (innova village) <a href="https://innovavillage.com/" dir="ltr">www.innovavillage.com</a></p><p class="n">هذه الحاسبة للتقدير ولا تغني عن عرض سعر مكتوب ومراجعة محاسب قبل قرار الشراء.</p></footer>
+<script>
+{
+const D={device:1500000,price:1400,days:3,cases:3,cost:20,fixed:0,target:24};
+const F=[['device','ثمن الجهاز بالجنيه',500000,5000000,50000],['price','سعر الفحص بالجنيه',300,4000,50],['days','أيام العمل في الأسبوع',1,7,1],['cases','الحالات في اليوم',1,20,1],['cost','نسبة مصاريف التشغيل من الدخل',0,80,5],['fixed','مصاريف سنوية للمعايرة والصيانة بالجنيه',0,500000,5000],['target','هدفك لاسترداد الثمن بالشهور',6,84,1]];
+const $=i=>document.getElementById(i),v={...D};
+const fmt=n=>Math.round(n).toLocaleString('en-US',{useGrouping:false});
+const money=n=>Math.abs(n)>=1e6?+(n/1e6).toFixed(2)+' مليون':Math.abs(n)>=1000?+(n/1000).toFixed(1)+' ألف':fmt(n)+' جنيه';
+const pl=(n,a,b,c,d)=>n===1?a:n===2?b:n%100>=3&&n%100<=10?n+' '+c:n%100>=11?n+' '+d:n+' '+a.split(' ')[0];
+const mon=n=>pl(n,'شهر واحد','شهران','أشهر','شهرًا');
+const cas=n=>pl(n,'حالة واحدة','حالتان','حالات','حالة');
+const casG=n=>n===2?'حالتين':cas(n);
+const yrs=m=>{const y=Math.floor(m/12),r=m%12;return pl(y,'سنة واحدة','سنتان','سنوات','سنة')+(r?' و'+mon(r):'')};
+const calc=c=>{const q=c*v.days*4,rev=q*v.price,ex=rev*v.cost/100+v.fixed/12,net=rev-ex;return{q,rev,ex,net,m:net>0?Math.ceil(v.device/net-1e-9):Infinity}};
+const need=()=>(v.device/v.target+v.fixed/12)/(v.price*(1-v.cost/100)*v.days*4);
+$('fields').innerHTML=F.map(([k,l,a,b,s])=>`<div class="f"><div><label for="${k}">${l}</label><input type="number" id="${k}" min="${a}" max="${b}" step="any" inputmode="decimal"></div><input type="range" id="${k}R" min="${a}" max="${b}" step="${s}" aria-label="${l}"></div>`).join('');
+const clamp=(k,x)=>{const f=F.find(e=>e[0]===k);x=Math.min(f[3],Math.max(f[2],x));return k==='price'||k==='cost'||k==='device'||k==='fixed'?x:Math.round(x)};
+function sync(skip){for(const[k]of F){if(skip!==k)$(k).value=v[k];$(k+'R').value=v[k]}}
+let tm;
+function draw(){
+ const r=calc(v.cases),n=need(),N=Math.ceil(n-1e-9),far=r.m>600;
+ $('r1').textContent=r.net<=0?'لا يعود':far?'أكثر من 50 سنة':mon(r.m);
+ $('r2').textContent=r.net<=0?'المصاريف أكبر من الدخل بهذه الأرقام':far?'عدد الحالات قليل جدًا على هذا الثمن':r.m>=12?'أي '+yrs(r.m):'أي أقل من سنة';
+ $('r3').textContent='تحتاج '+casG(N)+' في كل يوم عمل لاسترداد الثمن خلال '+(v.target===2?'شهرين':mon(v.target));
+ $('r4').textContent=v.cases>=N?'عدد الحالات الذي اخترته يحقق هدفك':'ينقصك '+cas(N-v.cases)+' في اليوم عن العدد الذي اخترته';
+ $('dec').textContent='إذا وصل العدد إلى '+casG(N)+' في اليوم فالشراء يحقق هدفك بالأرقام الحالية';
+ $('k1').textContent=r.q;$('k2').textContent=money(r.rev);$('k3').textContent=money(r.ex);$('k4').textContent=money(r.net);
+ const L=[...new Set([1,2,3,4,5,6,8,v.cases])].sort((a,b)=>a-b);
+ $('tb').innerHTML=L.map(c=>{const x=calc(c);return`<tr class="${x.m<=v.target?'ok':''} ${c===v.cases?'me':''}"><td>${c}</td><td>${x.q}</td><td>${money(x.net)}</td><td>${x.net<=0?'لا يعود':x.m>600?'أكثر من 50 سنة':mon(x.m)}</td></tr>`}).join('');
+ $('p1').className=v.device===1500000?'a':'';$('p2').className=v.device===2500000?'a':'';
+ chart(r);clearTimeout(tm);tm=setTimeout(()=>$('live').textContent='مدة الاسترداد '+$('r1').textContent,600);
+}
+function chart(r){
+ const s=$('ch'),W=s.clientWidth||340,H=230,T=18,B=30,E=14,
+ h=Number.isFinite(r.m)?Math.min(120,Math.max(12,Math.ceil(r.m*1.35/12)*12)):60,
+ top=Math.max(r.net*h-v.device,v.device*.2),lo=Math.min(-v.device,r.net*h-v.device),
+ X=m=>W-E-(W-2*E)*m/h,Y=y=>T+(H-T-B)*(top-y)/(top-lo),e=r.net*h-v.device;
+ const st=h<=24?6:h<=60?12:24;let t='';
+ for(let m=0;m<=h;m+=st)t+=`<text x="${X(m)}" y="${H-8}" fill="#BDB9C7" font-size="13" text-anchor="middle">${m}</text>`;
+ const hit=r.m<=h,x0=hit?X(v.device/r.net):0;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.setAttribute('aria-label','يبدأ الرصيد بسالب '+money(v.device)+' ومدة الاسترداد '+$('r1').textContent);
+ s.innerHTML=t+`<line x1="${E}" x2="${W-E}" y1="${Y(0)}" y2="${Y(0)}" stroke="#77738a" stroke-dasharray="4 4"/><line x1="${X(0)}" y1="${Y(-v.device)}" x2="${X(h)}" y2="${Y(e)}" stroke="#E9A23B" stroke-width="3"/>`+(hit?`<circle cx="${x0}" cy="${Y(0)}" r="7" fill="#2BB3B1" stroke="#fff" stroke-width="2"/><text direction="rtl" x="${Math.min(W-50,Math.max(50,x0+34))}" y="${Y(0)-14}" fill="#F4F2F6" font-size="15" font-weight="700" text-anchor="middle">${mon(r.m)}</text>`:'');
+}
+for(const[k]of F){
+ $(k+'R').addEventListener('input',e=>{v[k]=+e.target.value;sync();draw()});
+ $(k).addEventListener('input',e=>{const x=parseFloat(e.target.value);if(Number.isFinite(x)){v[k]=clamp(k,x);sync(k);draw()}});
+ $(k).addEventListener('change',()=>sync());
+}
+const say=t=>$('msg').textContent=t;
+$('p1').onclick=()=>{v.device=1500000;sync();draw()};
+$('p2').onclick=()=>{v.device=2500000;sync();draw()};
+$('reset').onclick=()=>{Object.assign(v,D);sync();draw();say('عادت أرقام البداية')};
+$('share').onclick=async()=>{const u=location.origin+location.pathname+'?'+new URLSearchParams(v);
+ try{await navigator.clipboard.writeText(u);say('نُسخ الرابط وفيه أرقامك الحالية')}catch(e){history.replaceState(null,'',u);say('الرابط ظهر في شريط العنوان ويمكنك نسخه من هناك')}};
+const q=new URLSearchParams(location.search);
+for(const[k]of F){const x=parseFloat(q.get(k));if(Number.isFinite(x))v[k]=clamp(k,x)}
+new ResizeObserver(()=>draw()).observe($('ch').parentElement);
+sync();draw();
+}
+</script>
+</body>
+</html>
